@@ -1,15 +1,17 @@
+import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router';
 import RootLayout from '../components/RootLayout/RootLayout';
 import Home from '../pages/Home/Home';
-import Catalog from '../pages/Catalog/Catalog';
-import Guide from '../pages/Guide/Guide';
-import Favorites from '../pages/Favorites/Favorites';
-import Compare from '../pages/Compare/Compare';
-import Delivery from '../pages/Delivery/Delivery';
-import About from '../pages/About/About';
-import Cart from '../pages/Cart/Cart';
-import Profile from '../pages/Profile/Profile';
-import NotFound from '../pages/NotFound/NotFound';
+
+const Catalog = lazy(() => import('../pages/Catalog/Catalog'));
+const Guide = lazy(() => import('../pages/Guide/Guide'));
+const Favorites = lazy(() => import('../pages/Favorites/Favorites'));
+const Compare = lazy(() => import('../pages/Compare/Compare'));
+const Delivery = lazy(() => import('../pages/Delivery/Delivery'));
+const About = lazy(() => import('../pages/About/About'));
+const Cart = lazy(() => import('../pages/Cart/Cart'));
+const Profile = lazy(() => import('../pages/Profile/Profile'));
+const NotFound = lazy(() => import('../pages/NotFound/NotFound'));
 
 const router = createBrowserRouter([
   {

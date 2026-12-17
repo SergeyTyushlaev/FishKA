@@ -51,7 +51,7 @@ export function Home() {
   return (
     <div>
       <section
-        className="relative w-full overflow-hidden bg-[url('/images/hero-bg.jpg')] bg-cover bg-center bg-no-repeat"
+        className="relative w-full overflow-hidden bg-[url('/images/hero-bg.webp')] bg-cover bg-center bg-no-repeat"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -96,7 +96,7 @@ export function Home() {
 
               <div className="w-full max-w-100 lg:max-w-none">
                 <Image
-                  src="/images/banner.jpg"
+                  src="/images/banner.webp"
                   alt="Рыбалка"
                   loading="eager"
                   variant="hero"

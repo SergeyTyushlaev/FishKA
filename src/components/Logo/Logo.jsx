@@ -4,7 +4,7 @@ import Image from '../Image/Image';
 export function Logo({
   text = 'FishKA',
   href = '/',
-  imageSrc = '/images/FishKA.png',
+  imageSrc = '/images/FishKA.webp',
   onClick,
   className = '',
 }) {

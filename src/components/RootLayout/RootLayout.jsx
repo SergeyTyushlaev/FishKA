@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import Header from '../Header/Header';
 import Main from '../Main/Main';
@@ -359,37 +359,45 @@ export function RootLayout() {
       />
 
       <Main className="flex-1">
-        <Outlet
-          context={{
-            cart,
-            compareItems,
-            favorites,
-            recentlyViewed,
-            orders,
-            currentUser,
-            authSessionVersion,
-            onAddToCart: handleAddToCart,
-            onIncrementCart: handleIncrementCart,
-            onDecrementCart: handleDecrementCart,
-            onRemoveFromCart: handleRemoveFromCart,
-            onClearCart: handleClearCart,
-            onToggleCompare: handleToggleCompare,
-            onRemoveFromCompare: handleRemoveFromCompare,
-            onClearCompare: handleClearCompare,
-            onToggleFavorite: handleToggleFavorite,
-            onRemoveFavorite: handleRemoveFavorite,
-            onClearFavorites: handleClearFavorites,
-            onMoveFavoritesToCart: handleMoveFavoritesToCart,
-            onViewProduct: handleTrackViewed,
-            onRecordOrder: handleRecordOrder,
-            onUpdateProfile: handleUpdateProfile,
-            onRequireAuth: handleRequireAuth,
-            onOpenLogin: () => setAuthModal({ isOpen: true, mode: 'login' }),
-            onOpenRegister: () =>
-              setAuthModal({ isOpen: true, mode: 'register' }),
-            onNotify: showNotification,
-          }}
-        />
+        <Suspense
+          fallback={
+            <div className="py-16 text-center text-[#536459] dark:text-[#a8b8af]">
+              Загрузка...
+            </div>
+          }
+        >
+          <Outlet
+            context={{
+              cart,
+              compareItems,
+              favorites,
+              recentlyViewed,
+              orders,
+              currentUser,
+              authSessionVersion,
+              onAddToCart: handleAddToCart,
+              onIncrementCart: handleIncrementCart,
+              onDecrementCart: handleDecrementCart,
+              onRemoveFromCart: handleRemoveFromCart,
+              onClearCart: handleClearCart,
+              onToggleCompare: handleToggleCompare,
+              onRemoveFromCompare: handleRemoveFromCompare,
+              onClearCompare: handleClearCompare,
+              onToggleFavorite: handleToggleFavorite,
+              onRemoveFavorite: handleRemoveFavorite,
+              onClearFavorites: handleClearFavorites,
+              onMoveFavoritesToCart: handleMoveFavoritesToCart,
+              onViewProduct: handleTrackViewed,
+              onRecordOrder: handleRecordOrder,
+              onUpdateProfile: handleUpdateProfile,
+              onRequireAuth: handleRequireAuth,
+              onOpenLogin: () => setAuthModal({ isOpen: true, mode: 'login' }),
+              onOpenRegister: () =>
+                setAuthModal({ isOpen: true, mode: 'register' }),
+              onNotify: showNotification,
+            }}
+          />
+        </Suspense>
       </Main>
 
       <Newsletter onNotify={showNotification} />
